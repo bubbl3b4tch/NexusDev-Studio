@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexus Dev Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<style>
+
+:root{
+--bg:#ffffff;
+--text:#0f172a;
+--card:rgba(255,255,255,0.7);
+--accent:#6366f1;
+--border:rgba(0,0,0,0.06);
+}
+
+.dark{
+--bg:#020617;
+--text:#e2e8f0;
+--card:rgba(15,23,42,0.7);
+--border:rgba(255,255,255,0.08);
+--accent:#8b5cf6;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.3s;
+}
+
+/* cursor */
+
+.cursor{
+width:18px;
+height:18px;
+border:2px solid var(--accent);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+/* aurora */
+
+.aurora{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 30%,rgba(139,92,246,.3),transparent 40%),
+radial-gradient(circle at 80% 20%,rgba(99,102,241,.3),transparent 40%),
+radial-gradient(circle at 50% 80%,rgba(168,85,247,.3),transparent 40%);
+z-index:-2;
+filter:blur(80px);
+}
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-weight:800;
+font-size:22px;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+}
+
+.toggle{
+margin-left:20px;
+background:var(--accent);
+border:none;
+padding:8px 14px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.hero{
+text-align:center;
+padding:150px 20px;
+}
+
+.hero h1{
+font-size:64px;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:650px;
+margin:auto;
+opacity:.7;
+}
+
+.buttons{
+margin-top:35px;
+}
+
+.btn{
+padding:13px 24px;
+border-radius:12px;
+margin:10px;
+text-decoration:none;
+font-weight:600;
+display:inline-block;
+transition:.3s;
+}
+
+.btn-primary{
+background:var(--accent);
+color:white;
+}
+
+.btn-outline{
+border:1px solid var(--border);
+color:var(--text);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:80px 20px;
+}
+
+.section-title{
+font-size:36px;
+text-align:center;
+margin-bottom:60px;
+}
+
+/* GRID DO TIME */
+
+.team{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+justify-items:center;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+backdrop-filter:blur(14px);
+padding:35px;
+border-radius:16px;
+text-align:center;
+transition:.4s;
+width:100%;
+max-width:300px;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.avatar{
+width:100px;
+height:100px;
+border-radius:50%;
+margin-bottom:15px;
+object-fit:cover;
+}
+
+.role{
+opacity:.6;
+font-size:14px;
+}
+
+/* PROJETOS CORRIGIDO */
+
+.carousel{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.project{
+background:var(--card);
+border:1px solid var(--border);
+padding:30px;
+border-radius:14px;
+transition:.3s;
+height:100%;
+display:flex;
+flex-direction:column;
+}
+
+.project:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.project h3{
+margin-bottom:10px;
+}
+
+.project p{
+opacity:.7;
+line-height:1.5;
+}
+
+/* reveal */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+text-align:center;
+padding:40px;
+opacity:.6;
+}
+
+/* RESPONSIVO */
+
+@media (max-width:900px){
+.team{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media (max-width:500px){
+.team{
+grid-template-columns:1fr;
+}
+}
+
+@media (max-width:768px){
+
+.hero h1{
+font-size:38px;
+}
+
+header{
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="aurora"></div>
+<div id="particles"></div>
+
+<header>
+
+<div class="logo">Nexus Dev Studio</div>
+
+<nav>
+<a href="#about">Sobre</a>
+<a href="#team">Equipe</a>
+<a href="#projects">Projetos</a>
+<button class="toggle" onclick="toggleMode()">Modo</button>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>&lt; / Construindo produtos digitais extraordinários &gt;</h1>
+
+<p>
+Design, engenharia e estratégia combinados para criar experiências digitais modernas.
+</p>
+
+<div class="buttons">
+  <a href="projetos.html" class="btn btn-primary">Ver projetos</a>
+  
+  <a href="https://github.com/bubbl3b4tch" class="btn btn-outline">Contato</a>
+</div>
+
+</section>
+
+<section id="about" class="container reveal">
+
+<h2 class="section-title">Sobre o Studio</h2>
+
+<p style="text-align:center;max-width:700px;margin:auto;opacity:.7">
+A Nexus Dev Studio é um grupo de desenvolvimento formado por estudantes
+de tecnologia apaixonados por inovação digital. Trabalhamos na criação
+de interfaces modernas, aplicações web e soluções tecnológicas que
+combinam design, usabilidade e eficiência.
+</p>
+
+</section>
+
+<section id="team" class="container reveal">
+
+<h2 class="section-title">Equipe</h2>
+
+<div class="team">
+
+<div class="card">
+<img class="avatar" src="pfp_icon_0.png">
+<h3>Henrique Santos - F365212</h3>
+<br>
+<p class="role">Desenvolvedor Front-end e Back-end</p>
+</div>
+
+<div class="card">
+<img class="avatar" src="pfp_icon_4.png">
+<h3>Luan Rennan Pereira - G145HI0</h3>
+<p class="role">Desenvolvedor Back-end</p>
+</div>
+
+<div class="card">
+<img class="avatar" src="pfp_icon_1.png">
+<h3>Ana Beatriz de Oliveira - R891364</h3>
+<p class="role">Administradora de Banco de Dados / Front-end</p>
+</div>
+
+<div class="card">
+<img class="avatar" src="pfp_icon_5.png">
+<h3>Haron Henrik - H610FB7</h3>
+<p class="role">Desenvolvedor Back-end</p>
+</div>
+
+<div class="card">
+<img class="avatar" src="pfp_icon_3.png">
+<h3>Fabio Gomes Battaglia - T392BA9</h3>
+<p class="role">Desenvolvedor Back-end</p>
+</div>
+
+<div class="card">
+<img class="avatar" src="pfp_icon_2.png">
+<h3>Mauricio Pereira Reis Cunha - H7124J5</h3>
+<p class="role">Banco de Dados e Front-end</p>
+</div>
+
+</div>
+</section>
+
+<section id="projects" class="container reveal">
+
+<h2 class="section-title">Projetos</h2>
+
+<div class="carousel">
+
+<div class="project">
+<h3>NexusDev Studio (2026)</h3>
+<p>
+Projeto desenvolvido pela equipe NexusDev Studio com foco na criação
+de soluções digitais modernas e funcionais.
+</p>
+</div>
+
+<div class="project">
+<h3>Projeto Integrado Multidisciplinar I</h3>
+<p>
+Projeto acadêmico desenvolvido na faculdade com o objetivo de integrar
+os conhecimentos das disciplinas do semestre.
+</p>
+</div>
+
+<div class="project">
+<h3>E-commerce Inteligente</h3>
+<p>Loja online com recomendação inteligente.</p>
+</div>
+
+<div class="project">
+<h3>Dashboard Analytics</h3>
+<p>Painel analítico de dados em tempo real.</p>
+</div>
+
+</div>
+</section>
+
+<footer>© 2026 Nexus Dev Studio</footer>
+
+<script>
+
+/* Modo Escuro */
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+/* Partículas */
+
+tsParticles.load("particles",{
+particles:{
+number:{value:35},
+size:{value:2},
+move:{speed:.6},
+links:{enable:true},
+opacity:{value:.3}
+}
+});
+
+/* animação */
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("active")
+}
+})
+})
+
+document.querySelectorAll(".reveal")
+.forEach(el=>observer.observe(el))
+
+/* cursor */
+
+const cursor=document.querySelector(".cursor")
+
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px"
+cursor.style.top=e.clientY+"px"
+})
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Projetos | Nexus Dev Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<style>
+:root{
+--bg:#ffffff;
+--text:#0f172a;
+--card:rgba(255,255,255,0.7);
+--accent:#6366f1;
+--border:rgba(0,0,0,0.06);
+}
+
+.dark{
+--bg:#020617;
+--text:#e2e8f0;
+--card:rgba(15,23,42,0.7);
+--border:rgba(255,255,255,0.08);
+--accent:#8b5cf6;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.3s;
+}
+
+.cursor{
+width:18px;
+height:18px;
+border:2px solid var(--accent);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+.aurora{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 30%,rgba(139,92,246,.3),transparent 40%),
+radial-gradient(circle at 80% 20%,rgba(99,102,241,.3),transparent 40%),
+radial-gradient(circle at 50% 80%,rgba(168,85,247,.3),transparent 40%);
+z-index:-2;
+filter:blur(80px);
+}
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+z-index: 100;
+}
+
+.logo{
+font-weight:800;
+font-size:22px;
+text-decoration: none;
+color: var(--text);
+}
+
+.toggle{
+margin-left:20px;
+background:var(--accent);
+border:none;
+padding:8px 14px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:60px 20px;
+}
+
+.page-header{
+text-align: center;
+padding: 100px 20px 40px;
+}
+
+.page-header h1{
+font-size: 48px;
+font-weight: 800;
+margin-bottom: 15px;
+}
+
+.grid-projects{
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 30px;
+margin-top: 40px;
+}
+
+.project-card{
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 40px;
+backdrop-filter: blur(14px);
+transition: .4s;
+display: flex;
+flex-direction: column;
+}
+
+.project-card:hover{
+transform: translateY(-10px);
+border-color: var(--accent);
+box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.project-tag{
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--accent);
+font-weight: 800;
+margin-bottom: 12px;
+}
+
+.project-card h2{
+font-size: 22px;
+margin-bottom: 15px;
+}
+
+.project-card p{
+opacity: .7;
+line-height: 1.6;
+margin-bottom: 25px;
+font-size: 15px;
+}
+
+.tech-stack{
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+margin-top: auto;
+}
+
+.tech-item{
+font-size: 10px;
+padding: 4px 10px;
+background: var(--border);
+border-radius: 6px;
+font-weight: 600;
+}
+
+.back-btn{
+display: inline-block;
+margin-top: 50px;
+padding: 12px 25px;
+background: var(--accent);
+color: white;
+text-decoration: none;
+border-radius: 10px;
+font-weight: 600;
+transition: .3s;
+}
+
+.back-btn:hover{
+opacity: 0.8;
+transform: scale(1.05);
+}
+
+footer{
+text-align:center;
+padding:60px;
+opacity:.6;
+}
+
+@media (max-width:768px){
+.page-header h1{ font-size: 32px; }
+header{ padding: 20px; }
+.grid-projects{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="aurora"></div>
+<div id="particles"></div>
+
+<header>
+    <a href="NexusDev.html" class="logo">Nexus Dev Studio</a>
+    <nav>
+        <button class="toggle" onclick="toggleMode()">Modo</button>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="page-header">
+        <h1>Arquivo de Projetos</h1>
+        <p style="opacity:.7">Explorações técnicas e autorais da equipe Nexus Dev.</p>
+    </section>
+
+    <div class="grid-projects">
+        <article class="project-card">
+            <span class="project-tag">Sistemas / Kernel</span>
+            <h2>Kernel Manager Dashboard</h2>
+            <p>Interface administrativa para automação de tarefas em distribuições Linux, otimizando kernels para hardware específico.</p>
+            <div class="tech-stack">
+                <span class="tech-item">Bash</span>
+                <span class="tech-item">Python</span>
+                <span class="tech-item">MX Linux</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <span class="project-tag">Fotografia / Mobile</span>
+            <h2>Vigília: Docu-Archive</h2>
+            <p>Plataforma dedicada ao arquivamento de fotografia documental noturna e rituais urbanos sob baixa luminosidade.</p>
+            <div class="tech-stack">
+                <span class="tech-item">Mobile UX</span>
+                <span class="tech-item">PWA</span>
+                <span class="tech-item">Optimization</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <span class="project-tag">Design Experimental</span>
+            <h2>Azeroy Visual Identity</h2>
+            <p>Desenvolvimento de interfaces baseadas em memórias corrompidas, explorando estéticas de arquivos digitais legados.</p>
+            <div class="tech-stack">
+                <span class="tech-item">Glitch Art</span>
+                <span class="tech-item">SVG</span>
+                <span class="tech-item">UI/UX</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <span class="project-tag">Web Imersiva</span>
+            <h2>Cyber-Occult Portal</h2>
+            <p>Landing page experimental integrando tipografia espaçada e animações fluidas inspiradas em rituais digitais.</p>
+            <div class="tech-stack">
+                <span class="tech-item">JavaScript</span>
+                <span class="tech-item">Animation</span>
+                <span class="tech-item">WebGL</span>
+            </div>
+        </article>
+    </div>
+
+    <center>
+        <a href="NexusDev.html" class="back-btn">Voltar para Início</a>
+    </center>
+</main>
+
+<footer>© 2026 Nexus Dev Studio</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+tsParticles.load("particles",{
+    particles:{
+        number:{value:30},
+        size:{value:2},
+        move:{speed:0.5},
+        links:{enable:true, opacity:0.1},
+        opacity:{value:0.2}
+    }
+});
+
+const cursor=document.querySelector(".cursor")
+document.addEventListener("mousemove",e=>{
+    cursor.style.left=e.clientX+"px"
+    cursor.style.top=e.clientY+"px"
+})
+</script>
+
+</body>
+</html>
